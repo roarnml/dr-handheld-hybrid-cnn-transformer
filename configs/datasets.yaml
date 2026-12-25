@@ -14,9 +14,12 @@
 # The combined manifest is the contract between data and model: add a dataset,
 # rerun scripts/register_dataset.py, and the model code does not change.
 
+# APTOS 2019 Blindness Detection — Kaggle competition data, mounted read-only at
+# /kaggle/input/competitions/aptos2019-blindness-detection when attached to a notebook.
+# Layout: train.csv (id_code, diagnosis) + train_images/<id_code>.png
 aptos2019:
-  root: data/aptos2019
-  labels: data/aptos2019/train.csv
+  root: /kaggle/input/competitions/aptos2019-blindness-detection
+  labels: /kaggle/input/competitions/aptos2019-blindness-detection/train.csv
   image_col: id_code
   grade_col: diagnosis
   image_dir: train_images
