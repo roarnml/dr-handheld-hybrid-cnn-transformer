@@ -1,0 +1,70 @@
+# The dataset registry. To add a dataset, append one block.
+#
+# Fields
+#   root:         local (or /kaggle/input/...) directory containing the dataset
+#   labels:       csv of the dataset's ground-truth sheet
+#   image_col:    column in `labels` naming the image path / id
+#   grade_col:    column holding the disease grade
+#   image_dir:    subdirectory under root holding the image files (may be "")
+#   label_map:    dict  original_grade (as str/int) -> harmonised grade 0..4
+#                 (0 = No DR, 1 = Mild, 2 = Moderate, 3 = Severe, 4 = PDR)
+#   has_quality:  true if the dataset ships gradability labels (q in {0,1})
+#   quality_col:  column holding the quality label when has_quality is true
+#
+# The combined manifest is the contract between data and model: add a dataset,
+# rerun scripts/register_dataset.py, and the model code does not change.
+
+aptos2019:
+  root: data/aptos2019
+  labels: data/aptos2019/train.csv
+  image_col: id_code
+  grade_col: diagnosis
+  image_dir: train_images
+  label_map: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+  has_quality: false
+
+# eyePACS:          # uncomment when available
+#   root: data/eyepacs
+#   labels: data/eyepacs/trainLabels.csv
+#   image_col: image
+#   grade_col: level
+#   image_dir: train
+#   label_map: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+#   has_quality: false
+
+# messidor2:        # external tabletop benchmark
+#   root: data/messidor2
+#   labels: data/messidor2/...csv
+#   image_col: image
+#   grade_col: grade
+#   image_dir: ""
+#   label_map: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+#   has_quality: false
+
+# idrid:            # lesion-mask analysis
+#   root: data/idrid
+#   labels: data/idrid/Disease-Grading.csv
+#   image_col: image_id
+#   grade_col: grade
+#   image_dir: ""
+#   label_map: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+#   has_quality: false
+
+# eyebaby/eyeq:     # quality labels
+#   root: data/eyeq
+#   labels: data/eyeq/quality_labels.csv
+#   image_col: image
+#   grade_col: grade
+#   image_dir: ""
+#   label_map: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+#   has_quality: true
+#   quality_col: quality
+
+# mbrset:           # real handheld camera cohort
+#   root: data/mbrset
+#   labels: data/mbrset/labels.csv
+#   image_col: image
+#   grade_col: dr_grade
+#   image_dir: ""
+#   label_map: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4}
+#   has_quality: false

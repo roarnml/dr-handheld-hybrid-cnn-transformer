@@ -1,0 +1,30 @@
+# Default training / model config. Keep values in sync with the paper's Methodology.
+image_size: 384
+clahe_tile: 8          # CLAHE tile grid 8x8
+clahe_clip: 2.0        # beta
+gamma: 1.2             # illumination correction
+
+model:
+  backbone: mobilenetv3_small_100
+  pretrained: true
+  num_classes: 5
+  transformer:
+    depth: 2
+    num_heads: 4
+    window_size: 7
+    drop_path: 0.1
+  fusion_dim: 256
+
+train:
+  epochs: 40
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 0.02
+  focal_gamma: 2.0
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+
+eval:
+  bootstrap_reps: 1000
+  ci_level: 0.95
