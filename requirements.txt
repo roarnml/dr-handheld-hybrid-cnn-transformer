@@ -1,12 +1,8 @@
-# Requirements for local dev + Kaggle runs.
-# Kaggle's GPU image preinstalls torch / torchvision / sklearn / opencv;
-# pinning the versions here guarantees identical behaviour between the two.
-torch>=2.2,<2.7
-torchvision>=0.17,<0.22
+# Kaggle's GPU image already ships torch / torchvision / pandas / numpy / sklearn / cv2,
+# and its other preinstalled packages pin those versions. So requirements.txt only
+# lists what Kaggle might NOT have (albumentations, timm) and leaves everything else
+# to the image — listing torch here would make pip downgrade/upgrade the whole stack
+# and break unrelated packages (hdbscan, contourpy, ...).
 timm>=1.0,<2.0
-numpy>=1.26,<2.0
-pandas>=2.2,<3.0
-pyyaml>=6.0,<7.0
-opencv-python-headless>=4.9,<5.0
 albumentations>=1.4,<2.0
-scikit-learn>=1.4,<1.6
+pyyaml>=6.0,<7.0
