@@ -23,7 +23,17 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
-from sklearn.metrics import cohen_kappa_score, f1_score
+from sklearn.metrics import cohen_kappa_score
+
+
+def macro_f1(y_true, y_pred) -> float:
+    """Macro-F1 without relying on sklearn's version-specific kwargs."""
+    from sklearn.metrics import f1_score
+
+    try:
+        return float(f1_score(y_true, y_pred, average="macro", zero_division=0))
+    except TypeError:  # very old sklearn
+        return float(f1_score(y_true, y_pred, average="macro"))
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -67,7 +77,7 @@ def evaluate(model, loader, criterion, device, train_top1_note=None):
     return {
         "loss": float(np.mean(losses)),
         "qwk": float(cohen_kappa_score(y_true, y_pred, weights="quadratic")),
-        "f1": float(f1_score(y_true, y_pred, average="macro")),
+        "f1": macro_f1(y_true, y_pred),
         "acc": float((y_true == y_pred).mean()),
     }
 
