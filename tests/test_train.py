@@ -61,3 +61,22 @@ def test_preprocess_output_shape_and_range():
     assert rgb.shape == (384, 384, 3)
     assert rgb.dtype == np.float32
     assert 0.0 <= rgb.min() and rgb.max() <= 1.0
+
+
+def test_train_scripts_can_import_src_when_run_as_files():
+    """Regression: src/train/*.py are run as scripts from the repo root, so
+    their ROOT must point at the repo root (parents[2]), not src/ (parents[1])."""
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    for script in ("src/train/splits.py", "src/train/train.py"):
+        proc = subprocess.run(
+            [sys.executable, "-c",
+             "import runpy, sys; "
+             f"sys.argv=['x','--help']; "
+             f"runpy.run_path(r'{root / script}', run_name='__main__')"],
+            capture_output=True, text=True, cwd=str(root),
+        )
+        # --help should exit 0, proving `from src...` resolved during import
+        assert proc.returncode == 0, proc.stderr[-500:]
