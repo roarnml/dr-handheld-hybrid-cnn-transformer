@@ -22,7 +22,7 @@ def test_resolve_returns_path_when_nothing_exists(tmp_path: Path):
 
 
 def test_resolve_handles_each_known_extension(tmp_path: Path):
-    for ext in IMAGE_EXTENSIONS:
-        f = tmp_path / f"x{ext}"
+    for i, ext in enumerate(IMAGE_EXTENSIONS):
+        f = tmp_path / f"x{i}{ext}"
         f.write_bytes(b"")
-        assert resolve_image_path(tmp_path / "x") == f
+        assert resolve_image_path(tmp_path / f"x{i}") == f
